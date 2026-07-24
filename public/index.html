@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a9d7f7">
+    <meta
+      name="description"
+      content="A cute July 25 rundown for a Bogor cousin day out: station meet-up, gelato, movie, and Madame Djeli."
+    >
+    <title>July 25 Cousin Day Out</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Fraunces:opsz,wght@9..144,700;9..144,900&amp;family=Nunito:wght@400;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    >
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #24324d;
+        --ink-soft: #50617e;
+        --milk: #fff8e8;
+        --paper: #fffdf4;
+        --guava: #f2768c;
+        --guava-deep: #c84c69;
+        --pistachio: #b8d872;
+        --butter: #ffd66b;
+        --sky: #a9d7f7;
+        --sky-soft: #d8efff;
+        --line: rgba(36, 50, 77, 0.17);
+        --shadow: 0 18px 45px rgba(72, 59, 37, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--ink);
+        font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          linear-gradient(180deg, rgba(169, 215, 247, 0.92) 0 260px, transparent 260px),
+          linear-gradient(135deg, rgba(255, 214, 107, 0.34), transparent 36%),
+          var(--milk);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(36, 50, 77, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(36, 50, 77, 0.03) 1px, transparent 1px);
+        background-size: 34px 34px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.12));
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1.1fr);
+        gap: clamp(22px, 4vw, 46px);
+        align-items: center;
+        min-height: min(74vh, 720px);
+        padding: clamp(26px, 5vw, 56px) 0 28px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 18px;
+        padding: 8px 11px;
+        color: var(--ink);
+        background: rgba(255, 253, 244, 0.7);
+        border: 1px dashed rgba(36, 50, 77, 0.32);
+        border-radius: 8px;
+        font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+      }
+
+      .eyebrow svg {
+        width: 16px;
+        height: 16px;
+        color: var(--guava-deep);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin-bottom: 18px;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(3rem, 8vw, 7.2rem);
+        line-height: 0.88;
+        letter-spacing: 0;
+      }
+
+      .intro {
+        max-width: 560px;
+        margin-bottom: 24px;
+        color: var(--ink-soft);
+        font-size: clamp(1rem, 2vw, 1.17rem);
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 15px;
+        border: 1px solid rgba(36, 50, 77, 0.2);
+        border-radius: 8px;
+        color: var(--ink);
+        background: var(--paper);
+        box-shadow: 0 7px 0 rgba(36, 50, 77, 0.08);
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      .button svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 0 rgba(36, 50, 77, 0.09);
+      }
+
+      .button:active {
+        transform: translateY(1px);
+        box-shadow: 0 3px 0 rgba(36, 50, 77, 0.08);
+      }
+
+      .button.primary {
+        color: var(--paper);
+        background: var(--ink);
+      }
+
+      .button.guava {
+        background: #ffd8df;
+      }
+
+      .ticket-art {
+        position: relative;
+        margin: 0;
+        padding: 8px;
+        background: var(--paper);
+        border: 1px solid rgba(36, 50, 77, 0.12);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        transform: rotate(1deg);
+      }
+
+      .ticket-art::before,
+      .ticket-art::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--milk);
+        border: 1px solid rgba(36, 50, 77, 0.12);
+        transform: translateY(-50%);
+      }
+
+      .ticket-art::before {
+        left: -17px;
+      }
+
+      .ticket-art::after {
+        right: -17px;
+      }
+
+      .ticket-art img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1774 / 887;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      .quick-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 0 auto 44px;
+      }
+
+      .quick-stop {
+        min-height: 118px;
+        padding: 14px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 10px 24px rgba(36, 50, 77, 0.08);
+      }
+
+      .quick-stop svg {
+        width: 20px;
+        height: 20px;
+        margin-bottom: 10px;
+        color: var(--guava-deep);
+      }
+
+      .quick-stop time {
+        display: block;
+        margin-bottom: 6px;
+        font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.76rem;
+        color: var(--ink-soft);
+      }
+
+      .quick-stop strong {
+        display: block;
+        line-height: 1.2;
+      }
+
+      .section {
+        padding: 42px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .countdown {
+        min-width: 220px;
+        padding: 10px 12px;
+        border: 1px solid rgba(36, 50, 77, 0.16);
+        border-radius: 8px;
+        background: var(--sky-soft);
+        font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.82rem;
+        text-align: center;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .stop {
+        display: grid;
+        grid-template-columns: 108px 44px minmax(0, 1fr);
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      .stop-time {
+        padding-top: 18px;
+        font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.86rem;
+        color: var(--ink-soft);
+      }
+
+      .stop-marker {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+
+      .stop-marker::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: -12px;
+        width: 3px;
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--ink) 0 8px,
+          transparent 8px 14px
+        );
+        opacity: 0.26;
+      }
+
+      .timeline li:last-child .stop-marker::before {
+        bottom: 50%;
+      }
+
+      .dot {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: 42px;
+        height: 42px;
+        margin-top: 10px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--butter);
+        box-shadow: 0 5px 0 rgba(36, 50, 77, 0.14);
+      }
+
+      .dot svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .stop-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 18px;
+        min-height: 126px;
+        padding: 18px;
+        border: 1px solid rgba(36, 50, 77, 0.15);
+        border-radius: 8px;
+        background: var(--paper);
+        box-shadow: 0 10px 28px rgba(36, 50, 77, 0.08);
+      }
+
+      .stop-card h3 {
+        margin-bottom: 7px;
+        font-size: clamp(1.22rem, 2.2vw, 1.65rem);
+        line-height: 1.12;
+      }
+
+      .stop-card p {
+        margin-bottom: 0;
+        color: var(--ink-soft);
+        line-height: 1.55;
+      }
+
+      .stop-card .button {
+        align-self: center;
+        white-space: nowrap;
+      }
+
+      .time-badge {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        align-self: center;
+        gap: 9px;
+        padding: 12px 14px;
+        border: 1px dashed rgba(36, 50, 77, 0.3);
+        border-radius: 8px;
+        background: var(--sky-soft);
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .time-badge svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .stop-card.gelato {
+        border-color: rgba(242, 118, 140, 0.42);
+      }
+
+      .stop-card.movie {
+        border-color: rgba(36, 50, 77, 0.28);
+      }
+
+      .stop-card.jelly {
+        border-color: rgba(184, 216, 114, 0.72);
+      }
+
+      .photo-missions {
+        scroll-margin-top: 18px;
+      }
+
+      .mission-kicker {
+        max-width: 440px;
+        margin: 0;
+        color: var(--ink-soft);
+        line-height: 1.55;
+      }
+
+      .mission-layout {
+        display: grid;
+        grid-template-columns: 0.86fr 1.14fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .mission-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .mission-card {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+        min-height: 92px;
+        padding: 14px;
+        border: 1px solid rgba(36, 50, 77, 0.15);
+        border-radius: 8px;
+        color: var(--ink);
+        background: var(--paper);
+        box-shadow: 0 8px 22px rgba(36, 50, 77, 0.07);
+        text-align: left;
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .mission-card:hover,
+      .mission-card.active {
+        border-color: rgba(200, 76, 105, 0.42);
+        box-shadow: 0 13px 30px rgba(36, 50, 77, 0.11);
+        transform: translateY(-1px);
+      }
+
+      .mission-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--butter);
+      }
+
+      .mission-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .mission-card small {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink-soft);
+        font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+      }
+
+      .mission-card strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 1.03rem;
+        line-height: 1.18;
+      }
+
+      .mission-card span:last-child {
+        display: block;
+        color: var(--ink-soft);
+        line-height: 1.35;
+      }
+
+      .twibbon-studio {
+        padding: 18px;
+        border: 1px solid rgba(36, 50, 77, 0.14);
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(216, 239, 255, 0.72), transparent 42%),
+          var(--paper);
+        box-shadow: 0 12px 32px rgba(36, 50, 77, 0.1);
+      }
+
+      .studio-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .studio-label,
+      .frame-pill {
+        font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        color: var(--ink-soft);
+      }
+
+      .studio-top h3 {
+        margin: 4px 0 6px;
+        font-size: clamp(1.4rem, 2.7vw, 2rem);
+        line-height: 1.08;
+      }
+
+      .studio-top p {
+        margin: 0;
+        color: var(--ink-soft);
+        line-height: 1.45;
+      }
+
+      .frame-pill {
+        flex: 0 0 auto;
+        padding: 9px 10px;
+        border: 1px dashed rgba(36, 50, 77, 0.26);
+        border-radius: 8px;
+        background: #ffd8df;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .canvas-wrap {
+        display: grid;
+        place-items: center;
+        padding: 10px;
+        border: 1px solid rgba(36, 50, 77, 0.13);
+        border-radius: 8px;
+        background:
+          linear-gradient(90deg, rgba(184, 216, 114, 0.2), transparent 65%),
+          rgba(255, 255, 255, 0.55);
+      }
+
+      #twibbon-canvas {
+        display: block;
+        width: min(100%, 420px);
+        height: auto;
+        aspect-ratio: 4 / 5;
+        border-radius: 6px;
+        box-shadow: 0 14px 30px rgba(36, 50, 77, 0.14);
+      }
+
+      .studio-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .button[disabled] {
+        cursor: not-allowed;
+        opacity: 0.55;
+        transform: none;
+      }
+
+      .button.disabled,
+      .button[aria-disabled="true"] {
+        cursor: not-allowed;
+        opacity: 0.55;
+        transform: none;
+      }
+
+      .camera-picker {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .camera-picker input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        opacity: 0;
+      }
+
+      .studio-hint {
+        margin: 12px 0 0;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+
+      .toast {
+        min-height: 22px;
+        margin-top: 12px;
+        color: var(--guava-deep);
+        font-weight: 900;
+      }
+
+      footer {
+        padding: 24px 0 36px;
+        color: var(--ink-soft);
+        font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        text-align: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+
+      @media (max-width: 880px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          padding-top: 24px;
+        }
+
+        .ticket-art {
+          order: -1;
+          transform: none;
+        }
+
+        .quick-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .section-heading {
+          display: grid;
+          align-items: start;
+        }
+
+        .countdown {
+          width: 100%;
+          min-width: 0;
+          text-align: left;
+        }
+
+        .mission-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .studio-top {
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          background:
+            linear-gradient(180deg, rgba(169, 215, 247, 0.9) 0 170px, transparent 170px),
+            var(--milk);
+        }
+
+        .shell {
+          width: min(100% - 22px, 1120px);
+        }
+
+        h1 {
+          font-size: clamp(2.72rem, 16vw, 4.7rem);
+        }
+
+        .hero-actions,
+        .button {
+          width: 100%;
+        }
+
+        .quick-strip {
+          grid-template-columns: 1fr;
+          margin-bottom: 24px;
+        }
+
+        .stop {
+          grid-template-columns: 1fr;
+          gap: 7px;
+        }
+
+        .stop-time {
+          padding-top: 0;
+        }
+
+        .stop-marker {
+          display: none;
+        }
+
+        .stop-card {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+
+        .stop-card .button {
+          width: 100%;
+        }
+
+        .time-badge {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .mission-card {
+          grid-template-columns: 38px minmax(0, 1fr);
+          min-height: 84px;
+          padding: 12px;
+        }
+
+        .mission-icon {
+          width: 38px;
+          height: 38px;
+        }
+
+        .studio-top,
+        .studio-actions {
+          display: grid;
+        }
+
+        .frame-pill {
+          width: fit-content;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero shell" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">
+            <i data-lucide="calendar-days" aria-hidden="true"></i>
+            Saturday, July 25, 2026 - Bogor
+          </p>
+          <h1 id="page-title">Cousin day out rundown</h1>
+          <p class="intro">
+            I'll meet you at Bogor Station, then gelato, a 1:30 PM movie, and
+            Madame Djeli for the softest finish.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#rundown">
+              <i data-lucide="route" aria-hidden="true"></i>
+              View rundown
+            </a>
+            <button class="button guava" id="copy-plan" type="button">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              Copy plan
+            </button>
+          </div>
+          <p class="toast" id="toast" aria-live="polite"></p>
+        </div>
+
+        <figure class="ticket-art" aria-label="Illustrated ticket strip for the Bogor outing route">
+          <img
+            src="./assets/ticket-route.jpg"
+            width="1774"
+            height="887"
+            alt="Paper collage ticket strip with station, gelato cups, movie ticket, and jelly dessert."
+          >
+        </figure>
+      </section>
+
+      <section class="quick-strip shell" aria-label="Short itinerary">
+        <div class="quick-stop">
+          <i data-lucide="train-front" aria-hidden="true"></i>
+          <time datetime="2026-07-25T11:00:00+07:00">11:00 AM</time>
+          <strong>Meet at Bogor Station</strong>
+        </div>
+        <div class="quick-stop">
+          <i data-lucide="ice-cream" aria-hidden="true"></i>
+          <time datetime="2026-07-25T11:35:00+07:00">after we meet</time>
+          <strong>Keel n' Rish Gelato</strong>
+        </div>
+        <div class="quick-stop">
+          <i data-lucide="clapperboard" aria-hidden="true"></i>
+          <time datetime="2026-07-25T13:30:00+07:00">1:30 PM</time>
+          <strong>Movie time</strong>
+        </div>
+        <div class="quick-stop">
+          <i data-lucide="cup-soda" aria-hidden="true"></i>
+          <time>after movie</time>
+          <strong>Madame Djeli</strong>
+        </div>
+      </section>
+
+      <section class="section shell" id="rundown" aria-labelledby="rundown-title">
+        <div class="section-heading">
+          <h2 id="rundown-title">The route</h2>
+          <div class="countdown" id="countdown" aria-live="polite">Counting down to meet-up...</div>
+        </div>
+
+        <ol class="timeline">
+          <li class="stop">
+            <time class="stop-time" datetime="2026-07-25T11:00:00+07:00">11:00 AM</time>
+            <div class="stop-marker" aria-hidden="true">
+              <span class="dot"><i data-lucide="train-front"></i></span>
+            </div>
+            <article class="stop-card">
+              <div>
+                <h3>Meet me at Bogor Station</h3>
+                <p>I'll be there at 11, so you just have to arrive and find me.</p>
+              </div>
+              <a
+                class="button"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Bogor%20Station"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <i data-lucide="map-pin" aria-hidden="true"></i>
+                Station map
+              </a>
+            </article>
+          </li>
+
+          <li class="stop">
+            <time class="stop-time" datetime="2026-07-25T11:35:00+07:00">after we meet</time>
+            <div class="stop-marker" aria-hidden="true">
+              <span class="dot"><i data-lucide="ice-cream"></i></span>
+            </div>
+            <article class="stop-card gelato">
+              <div>
+                <h3>Gelato at Keel n' Rish Gelato &amp; Cake</h3>
+                <p>First sweet stop: pick the flavor that looks happiest, then we roll to the movie.</p>
+              </div>
+              <a
+                class="button guava"
+                href="https://share.google/UZjutXex0DCSOX32Z"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <i data-lucide="external-link" aria-hidden="true"></i>
+                Open place
+              </a>
+            </article>
+          </li>
+
+          <li class="stop">
+            <time class="stop-time" datetime="2026-07-25T13:30:00+07:00">1:30 PM</time>
+            <div class="stop-marker" aria-hidden="true">
+              <span class="dot"><i data-lucide="ticket"></i></span>
+            </div>
+            <article class="stop-card movie">
+              <div>
+                <h3>Movie time</h3>
+                <p>Arrive with a little snack-room cushion, get seated, and let the afternoon go quiet for a while.</p>
+              </div>
+              <span class="time-badge" aria-label="Movie starts at 1:30 PM">
+                <i data-lucide="clock-3" aria-hidden="true"></i>
+                1:30 PM show
+              </span>
+            </article>
+          </li>
+
+          <li class="stop">
+            <time class="stop-time">after movie</time>
+            <div class="stop-marker" aria-hidden="true">
+              <span class="dot"><i data-lucide="cup-soda"></i></span>
+            </div>
+            <article class="stop-card jelly">
+              <div>
+                <h3>Madame Djeli</h3>
+                <p>End with jelly, drinks, and an easy place to talk before heading back.</p>
+              </div>
+              <a
+                class="button"
+                href="https://share.google/0FjIkgMUOk8fiMLR3"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <i data-lucide="external-link" aria-hidden="true"></i>
+                Open place
+              </a>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section shell photo-missions" id="photo-missions" aria-labelledby="missions-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="missions-title">Photo missions</h2>
+            <p class="mission-kicker">
+              Pick a stop, take one picture, and download it with the July 25 frame.
+            </p>
+          </div>
+        </div>
+
+        <div class="mission-layout">
+          <div class="mission-list" aria-label="Choose a photo mission">
+            <button class="mission-card active" type="button" data-mission="station">
+              <span class="mission-icon"><i data-lucide="train-front" aria-hidden="true"></i></span>
+              <span>
+                <small>Mission 1</small>
+                <strong>Station hello</strong>
+                <span>Take the first arrival photo at Bogor Station.</span>
+              </span>
+            </button>
+            <button class="mission-card" type="button" data-mission="gelato">
+              <span class="mission-icon"><i data-lucide="ice-cream" aria-hidden="true"></i></span>
+              <span>
+                <small>Mission 2</small>
+                <strong>Gelato flavor proof</strong>
+                <span>Capture the cup before the good flavor disappears.</span>
+              </span>
+            </button>
+            <button class="mission-card" type="button" data-mission="movie">
+              <span class="mission-icon"><i data-lucide="ticket" aria-hidden="true"></i></span>
+              <span>
+                <small>Mission 3</small>
+                <strong>Movie ticket moment</strong>
+                <span>Take a cinema lobby, ticket, or snack photo.</span>
+              </span>
+            </button>
+            <button class="mission-card" type="button" data-mission="jelly">
+              <span class="mission-icon"><i data-lucide="cup-soda" aria-hidden="true"></i></span>
+              <span>
+                <small>Mission 4</small>
+                <strong>Jelly finale</strong>
+                <span>Frame the last sweet stop at Madame Djeli.</span>
+              </span>
+            </button>
+          </div>
+
+          <article class="twibbon-studio" aria-labelledby="studio-title">
+            <div class="studio-top">
+              <div>
+                <span class="studio-label">Twibbon camera frame</span>
+                <h3 id="studio-title">July 25 memory card</h3>
+                <p id="mission-copy">Station hello: take the first arrival photo at Bogor Station.</p>
+              </div>
+              <span class="frame-pill" id="frame-pill">Bogor Station</span>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="twibbon-canvas" width="1080" height="1350">
+                Your browser does not support the photo frame preview.
+              </canvas>
+            </div>
+
+            <div class="studio-actions">
+              <label class="button primary camera-picker">
+                <i data-lucide="camera" aria-hidden="true"></i>
+                Open camera
+                <input
+                  id="photo-input"
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                >
+              </label>
+              <a
+                class="button guava disabled"
+                id="download-frame"
+                href="#"
+                download="july-25-station-twibbon.png"
+                aria-disabled="true"
+              >
+                <i data-lucide="download" aria-hidden="true"></i>
+                Download frame
+              </a>
+            </div>
+            <p class="studio-hint" id="studio-hint">
+              The photo stays on this device. Choose a mission first, then open the camera.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      Bogor Station -> gelato -> movie -> Madame Djeli
+    </footer>
+
+    <script>
+      const pickupTime = new Date("2026-07-25T11:00:00+07:00").getTime();
+      const countdown = document.querySelector("#countdown");
+      const toast = document.querySelector("#toast");
+      const copyButton = document.querySelector("#copy-plan");
+      const planText = [
+        "July 25 cousin day out",
+        "11:00 AM - Meet me at Bogor Station",
+        "After we meet - Keel n' Rish Gelato & Cake",
+        "1:30 PM - Movie time",
+        "After movie - Madame Djeli"
+      ].join("\n");
+
+      function renderCountdown() {
+        const diff = pickupTime - Date.now();
+
+        if (diff <= 0) {
+          countdown.textContent = "The July 25 plan is in motion.";
+          return;
+        }
+
+        const totalMinutes = Math.floor(diff / 60000);
+        const days = Math.floor(totalMinutes / 1440);
+        const hours = Math.floor((totalMinutes % 1440) / 60);
+        const minutes = totalMinutes % 60;
+        const parts = [];
+
+        if (days) {
+          parts.push(`${days}d`);
+        }
+
+        parts.push(`${hours}h`, `${minutes}m`);
+        countdown.textContent = `Meet-up starts in ${parts.join(" ")}`;
+      }
+
+      renderCountdown();
+      window.setInterval(renderCountdown, 30000);
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(planText);
+          toast.textContent = "Plan copied.";
+        } catch (error) {
+          toast.textContent = "Could not copy from this browser.";
+        }
+      });
+
+      const missions = {
+        station: {
+          title: "Station hello",
+          place: "Bogor Station",
+          prompt: "Station hello: take the first arrival photo at Bogor Station.",
+          accent: "#ffd66b",
+          tint: "#d8efff"
+        },
+        gelato: {
+          title: "Gelato flavor proof",
+          place: "Keel n' Rish Gelato",
+          prompt: "Gelato flavor proof: capture the cup before the good flavor disappears.",
+          accent: "#f2768c",
+          tint: "#ffd8df"
+        },
+        movie: {
+          title: "Movie ticket moment",
+          place: "1:30 PM movie",
+          prompt: "Movie ticket moment: take a cinema lobby, ticket, or snack photo.",
+          accent: "#a9d7f7",
+          tint: "#d8efff"
+        },
+        jelly: {
+          title: "Jelly finale",
+          place: "Madame Djeli",
+          prompt: "Jelly finale: frame the last sweet stop at Madame Djeli.",
+          accent: "#b8d872",
+          tint: "#edf8d0"
+        }
+      };
+      const missionButtons = document.querySelectorAll("[data-mission]");
+      const missionCopy = document.querySelector("#mission-copy");
+      const framePill = document.querySelector("#frame-pill");
+      const photoInput = document.querySelector("#photo-input");
+      const downloadButton = document.querySelector("#download-frame");
+      const studioHint = document.querySelector("#studio-hint");
+      const canvas = document.querySelector("#twibbon-canvas");
+      const ctx = canvas.getContext("2d");
+      let activeMissionId = "station";
+      let userPhoto = null;
+      let photoObjectUrl = "";
+      let downloadObjectUrl = "";
+      let downloadRenderId = 0;
+
+      function roundedRect(x, y, width, height, radius) {
+        const safeRadius = Math.min(radius, width / 2, height / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + safeRadius, y);
+        ctx.arcTo(x + width, y, x + width, y + height, safeRadius);
+        ctx.arcTo(x + width, y + height, x, y + height, safeRadius);
+        ctx.arcTo(x, y + height, x, y, safeRadius);
+        ctx.arcTo(x, y, x + width, y, safeRadius);
+        ctx.closePath();
+      }
+
+      function drawCoverImage(image, x, y, width, height) {
+        const imageRatio = image.width / image.height;
+        const frameRatio = width / height;
+        let drawWidth = width;
+        let drawHeight = height;
+        let offsetX = x;
+        let offsetY = y;
+
+        if (imageRatio > frameRatio) {
+          drawWidth = height * imageRatio;
+          offsetX = x - (drawWidth - width) / 2;
+        } else {
+          drawHeight = width / imageRatio;
+          offsetY = y - (drawHeight - height) / 2;
+        }
+
+        ctx.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
+      }
+
+      function drawPlaceholder(mission) {
+        const gradient = ctx.createLinearGradient(0, 0, 1080, 1350);
+        gradient.addColorStop(0, mission.tint);
+        gradient.addColorStop(0.45, "#fff8e8");
+        gradient.addColorStop(1, "#fffdf4");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        ctx.save();
+        ctx.globalAlpha = 0.55;
+        ctx.strokeStyle = "rgba(36, 50, 77, 0.12)";
+        ctx.lineWidth = 2;
+        for (let x = 0; x < 1080; x += 54) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, 1350);
+          ctx.stroke();
+        }
+        for (let y = 0; y < 1350; y += 54) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(1080, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = "rgba(255, 253, 244, 0.86)";
+        roundedRect(132, 372, 816, 480, 34);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(36, 50, 77, 0.2)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = "#24324d";
+        ctx.font = "800 52px Nunito, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Take a place photo", 540, 566);
+        ctx.font = "500 30px Nunito, system-ui, sans-serif";
+        ctx.fillStyle = "#50617e";
+        ctx.fillText("Your July 25 frame will appear here.", 540, 626);
+      }
+
+      function drawTwibbon() {
+        const mission = missions[activeMissionId];
+
+        if (userPhoto) {
+          drawCoverImage(userPhoto, 0, 0, 1080, 1350);
+        } else {
+          drawPlaceholder(mission);
+        }
+
+        ctx.save();
+        ctx.fillStyle = "rgba(255, 248, 232, 0.9)";
+        ctx.fillRect(0, 0, 1080, 154);
+        ctx.fillRect(0, 1126, 1080, 224);
+
+        ctx.strokeStyle = "#24324d";
+        ctx.setLineDash([18, 14]);
+        ctx.lineWidth = 5;
+        roundedRect(42, 42, 996, 1266, 44);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = mission.accent;
+        roundedRect(68, 76, 246, 58, 18);
+        ctx.fill();
+        ctx.fillStyle = "#24324d";
+        ctx.font = "700 26px 'DM Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("JULY 25", 191, 114);
+
+        ctx.fillStyle = "#fffdf4";
+        roundedRect(744, 76, 268, 58, 18);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(36, 50, 77, 0.22)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#24324d";
+        ctx.font = "700 25px 'DM Mono', monospace";
+        ctx.fillText("BOGOR DAY", 878, 114);
+
+        ctx.strokeStyle = "#24324d";
+        ctx.lineWidth = 5;
+        ctx.setLineDash([12, 18]);
+        ctx.beginPath();
+        ctx.moveTo(116, 1064);
+        ctx.bezierCurveTo(324, 1008, 456, 1122, 642, 1060);
+        ctx.bezierCurveTo(778, 1016, 858, 1080, 968, 1042);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        [116, 642, 968].forEach((x) => {
+          ctx.beginPath();
+          ctx.fillStyle = mission.accent;
+          ctx.arc(x, x === 642 ? 1060 : x === 116 ? 1064 : 1042, 17, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = "#fffdf4";
+        roundedRect(68, 1162, 944, 116, 28);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(36, 50, 77, 0.18)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = "#24324d";
+        ctx.textAlign = "left";
+        ctx.font = "900 44px Fraunces, Georgia, serif";
+        ctx.fillText(mission.title, 102, 1218);
+        ctx.font = "700 26px Nunito, system-ui, sans-serif";
+        ctx.fillStyle = "#50617e";
+        ctx.fillText(mission.place, 102, 1258);
+
+        ctx.textAlign = "right";
+        ctx.font = "700 23px 'DM Mono', monospace";
+        ctx.fillStyle = "#c84c69";
+        ctx.fillText("cousin day out", 976, 1254);
+        ctx.restore();
+      }
+
+      function setActiveMission(missionId) {
+        activeMissionId = missionId;
+        const mission = missions[activeMissionId];
+        missionCopy.textContent = mission.prompt;
+        framePill.textContent = mission.place;
+
+        missionButtons.forEach((button) => {
+          const isActive = button.dataset.mission === missionId;
+          button.classList.toggle("active", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+        });
+
+        drawTwibbon();
+
+        if (userPhoto) {
+          updateDownloadLink();
+        }
+      }
+
+      missionButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+        button.addEventListener("click", () => setActiveMission(button.dataset.mission));
+      });
+
+      photoInput.addEventListener("change", () => {
+        const file = photoInput.files && photoInput.files[0];
+
+        if (!file) {
+          return;
+        }
+
+        const nextUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          if (photoObjectUrl) {
+            URL.revokeObjectURL(photoObjectUrl);
+          }
+
+          photoObjectUrl = nextUrl;
+          userPhoto = image;
+          studioHint.textContent = "Looks cute. Download it, or choose another mission and take another photo.";
+          drawTwibbon();
+          updateDownloadLink();
+        };
+        image.onerror = () => {
+          studioHint.textContent = "That photo could not be opened here. Try another image.";
+          URL.revokeObjectURL(nextUrl);
+        };
+        image.src = nextUrl;
+      });
+
+      function setDownloadDisabled(message) {
+        if (downloadObjectUrl) {
+          URL.revokeObjectURL(downloadObjectUrl);
+          downloadObjectUrl = "";
+        }
+
+        downloadButton.href = "#";
+        downloadButton.classList.add("disabled");
+        downloadButton.setAttribute("aria-disabled", "true");
+        downloadButton.setAttribute("download", `july-25-${activeMissionId}-twibbon.png`);
+
+        if (message) {
+          studioHint.textContent = message;
+        }
+      }
+
+      function updateDownloadLink() {
+        const mission = missions[activeMissionId];
+        const currentRenderId = ++downloadRenderId;
+        downloadButton.classList.add("disabled");
+        downloadButton.setAttribute("aria-disabled", "true");
+        downloadButton.setAttribute("download", `july-25-${activeMissionId}-twibbon.png`);
+
+        canvas.toBlob((blob) => {
+          if (currentRenderId !== downloadRenderId) {
+            return;
+          }
+
+          if (!blob) {
+            setDownloadDisabled("Could not create the framed image in this browser.");
+            return;
+          }
+
+          if (downloadObjectUrl) {
+            URL.revokeObjectURL(downloadObjectUrl);
+          }
+
+          const url = URL.createObjectURL(blob);
+          downloadObjectUrl = url;
+          downloadButton.href = url;
+          downloadButton.classList.remove("disabled");
+          downloadButton.setAttribute("aria-disabled", "false");
+          studioHint.textContent = `${mission.title} frame is ready. Tap Download frame to save it.`;
+        }, "image/png");
+      }
+
+      downloadButton.addEventListener("click", (event) => {
+        if (downloadButton.getAttribute("aria-disabled") === "true") {
+          event.preventDefault();
+          studioHint.textContent = "Open the camera or choose a photo first.";
+          return;
+        }
+
+        studioHint.textContent = "If the image opens in a new tab, press and hold it to save.";
+      });
+
+      window.addEventListener("pagehide", () => {
+        if (photoObjectUrl) {
+          URL.revokeObjectURL(photoObjectUrl);
+        }
+
+        if (downloadObjectUrl) {
+          URL.revokeObjectURL(downloadObjectUrl);
+        }
+      });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(drawTwibbon);
+      }
+
+      drawTwibbon();
+
+      window.addEventListener("DOMContentLoaded", () => {
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      });
+    </script>
+  </body>
+</html>
