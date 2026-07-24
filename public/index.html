@@ -580,6 +580,49 @@
         margin-top: 14px;
       }
 
+      .frame-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 12px;
+        padding: 10px;
+        border: 1px solid rgba(36, 50, 77, 0.13);
+        border-radius: 8px;
+        background: rgba(255, 253, 244, 0.72);
+      }
+
+      .frame-controls > span {
+        font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        color: var(--ink-soft);
+      }
+
+      .look-options {
+        display: inline-grid;
+        grid-template-columns: repeat(2, minmax(78px, 1fr));
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid rgba(36, 50, 77, 0.13);
+        border-radius: 8px;
+        background: var(--paper);
+      }
+
+      .look-button {
+        min-height: 34px;
+        padding: 7px 9px;
+        border: 0;
+        border-radius: 6px;
+        color: var(--ink-soft);
+        background: transparent;
+        font-weight: 900;
+      }
+
+      .look-button.active {
+        color: var(--ink);
+        background: var(--butter);
+      }
+
       .button[disabled] {
         cursor: not-allowed;
         opacity: 0.55;
@@ -740,6 +783,14 @@
         .studio-top,
         .studio-actions {
           display: grid;
+        }
+
+        .frame-controls {
+          display: grid;
+        }
+
+        .look-options {
+          width: 100%;
         }
 
         .frame-pill {
@@ -904,7 +955,7 @@
           <div>
             <h2 id="missions-title">Photo missions</h2>
             <p class="mission-kicker">
-              Pick a stop, take one picture, and download it with the July 25 frame.
+              Pick any destination; the frame changes for that stop. Take or upload one photo.
             </p>
           </div>
         </div>
@@ -948,7 +999,7 @@
           <article class="twibbon-studio" aria-labelledby="studio-title">
             <div class="studio-top">
               <div>
-                <span class="studio-label">Twibbon camera frame</span>
+                <span class="studio-label">Twibbon for every stop</span>
                 <h3 id="studio-title">July 25 memory card</h3>
                 <p id="mission-copy">Station hello: take the first arrival photo at Bogor Station.</p>
               </div>
@@ -961,22 +1012,39 @@
               </canvas>
             </div>
 
+            <div class="frame-controls" aria-label="Photo look">
+              <span>Photo look</span>
+              <div class="look-options">
+                <button class="look-button active" type="button" data-look="rich">Richer</button>
+                <button class="look-button" type="button" data-look="natural">Natural</button>
+              </div>
+            </div>
+
             <div class="studio-actions">
               <label class="button primary camera-picker">
                 <i data-lucide="camera" aria-hidden="true"></i>
-                Open camera
+                Take photo
                 <input
-                  id="photo-input"
+                  id="camera-input"
                   type="file"
                   accept="image/*"
                   capture="environment"
                 >
               </label>
+              <label class="button guava camera-picker">
+                <i data-lucide="image-up" aria-hidden="true"></i>
+                Upload image
+                <input
+                  id="upload-input"
+                  type="file"
+                  accept="image/*"
+                >
+              </label>
               <a
-                class="button guava disabled"
+                class="button disabled"
                 id="download-frame"
                 href="#"
-                download="july-25-station-twibbon.png"
+                download="july-25-station-twibbon.jpg"
                 aria-disabled="true"
               >
                 <i data-lucide="download" aria-hidden="true"></i>
@@ -984,7 +1052,7 @@
               </a>
             </div>
             <p class="studio-hint" id="studio-hint">
-              The photo stays on this device. Choose a mission first, then open the camera.
+              The photo stays on this device. Choose a destination first, then take or upload a photo.
             </p>
           </article>
         </div>
@@ -1073,14 +1141,28 @@
         }
       };
       const missionButtons = document.querySelectorAll("[data-mission]");
+      const lookButtons = document.querySelectorAll("[data-look]");
       const missionCopy = document.querySelector("#mission-copy");
       const framePill = document.querySelector("#frame-pill");
-      const photoInput = document.querySelector("#photo-input");
+      const cameraInput = document.querySelector("#camera-input");
+      const uploadInput = document.querySelector("#upload-input");
       const downloadButton = document.querySelector("#download-frame");
       const studioHint = document.querySelector("#studio-hint");
       const canvas = document.querySelector("#twibbon-canvas");
       const ctx = canvas.getContext("2d");
+      const outputType = "image/jpeg";
+      const outputExtension = "jpg";
+      const outputQuality = 0.95;
+      const photoLooks = {
+        rich: {
+          filter: "contrast(1.08) saturate(1.18) brightness(1.01)"
+        },
+        natural: {
+          filter: "none"
+        }
+      };
       let activeMissionId = "station";
+      let activeLookId = "rich";
       let userPhoto = null;
       let photoObjectUrl = "";
       let downloadObjectUrl = "";
@@ -1113,7 +1195,12 @@
           offsetY = y - (drawHeight - height) / 2;
         }
 
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.filter = photoLooks[activeLookId].filter;
         ctx.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
+        ctx.restore();
       }
 
       function drawPlaceholder(mission) {
@@ -1168,7 +1255,7 @@
         }
 
         ctx.save();
-        ctx.fillStyle = "rgba(255, 248, 232, 0.9)";
+        ctx.fillStyle = "rgba(255, 248, 232, 0.78)";
         ctx.fillRect(0, 0, 1080, 154);
         ctx.fillRect(0, 1126, 1080, 224);
 
@@ -1255,36 +1342,98 @@
         }
       }
 
+      function setActiveLook(lookId) {
+        activeLookId = lookId;
+
+        lookButtons.forEach((button) => {
+          const isActive = button.dataset.look === lookId;
+          button.classList.toggle("active", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+        });
+
+        drawTwibbon();
+
+        if (userPhoto) {
+          updateDownloadLink();
+        }
+      }
+
       missionButtons.forEach((button) => {
         button.setAttribute("aria-pressed", String(button.classList.contains("active")));
         button.addEventListener("click", () => setActiveMission(button.dataset.mission));
       });
 
-      photoInput.addEventListener("change", () => {
-        const file = photoInput.files && photoInput.files[0];
+      lookButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+        button.addEventListener("click", () => setActiveLook(button.dataset.look));
+      });
 
+      function releaseCurrentPhoto() {
+        if (userPhoto && typeof userPhoto.close === "function") {
+          userPhoto.close();
+        }
+
+        if (photoObjectUrl) {
+          URL.revokeObjectURL(photoObjectUrl);
+        }
+
+        userPhoto = null;
+        photoObjectUrl = "";
+      }
+
+      function decodePhoto(file) {
+        if (window.createImageBitmap) {
+          return createImageBitmap(file, {
+            imageOrientation: "from-image",
+            colorSpaceConversion: "default"
+          })
+            .then((image) => ({ image, objectUrl: "" }))
+            .catch(() => decodePhotoWithObjectUrl(file));
+        }
+
+        return decodePhotoWithObjectUrl(file);
+      }
+
+      function decodePhotoWithObjectUrl(file) {
+        return new Promise((resolve, reject) => {
+          const objectUrl = URL.createObjectURL(file);
+          const image = new Image();
+
+          image.onload = () => resolve({ image, objectUrl });
+          image.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error("decode failed"));
+          };
+          image.src = objectUrl;
+        });
+      }
+
+      async function handlePhotoFile(file, sourceLabel) {
         if (!file) {
           return;
         }
 
-        const nextUrl = URL.createObjectURL(file);
-        const image = new Image();
-        image.onload = () => {
-          if (photoObjectUrl) {
-            URL.revokeObjectURL(photoObjectUrl);
-          }
+        setDownloadDisabled("Preparing the frame...");
 
-          photoObjectUrl = nextUrl;
-          userPhoto = image;
-          studioHint.textContent = "Looks cute. Download it, or choose another mission and take another photo.";
+        try {
+          const decoded = await decodePhoto(file);
+          releaseCurrentPhoto();
+          userPhoto = decoded.image;
+          photoObjectUrl = decoded.objectUrl;
+          studioHint.textContent = `${sourceLabel} ready. Richer color is on; switch to Natural if it looks too strong.`;
           drawTwibbon();
           updateDownloadLink();
-        };
-        image.onerror = () => {
-          studioHint.textContent = "That photo could not be opened here. Try another image.";
-          URL.revokeObjectURL(nextUrl);
-        };
-        image.src = nextUrl;
+        } catch (error) {
+          studioHint.textContent = "That photo could not be opened here. Try Upload image with a JPG or PNG.";
+        }
+      }
+
+      [cameraInput, uploadInput].forEach((input) => {
+        input.addEventListener("change", () => {
+          const sourceLabel = input === cameraInput ? "Camera photo" : "Uploaded image";
+          handlePhotoFile(input.files && input.files[0], sourceLabel);
+          input.value = "";
+        });
       });
 
       function setDownloadDisabled(message) {
@@ -1296,7 +1445,7 @@
         downloadButton.href = "#";
         downloadButton.classList.add("disabled");
         downloadButton.setAttribute("aria-disabled", "true");
-        downloadButton.setAttribute("download", `july-25-${activeMissionId}-twibbon.png`);
+        downloadButton.setAttribute("download", `july-25-${activeMissionId}-twibbon.${outputExtension}`);
 
         if (message) {
           studioHint.textContent = message;
@@ -1308,7 +1457,7 @@
         const currentRenderId = ++downloadRenderId;
         downloadButton.classList.add("disabled");
         downloadButton.setAttribute("aria-disabled", "true");
-        downloadButton.setAttribute("download", `july-25-${activeMissionId}-twibbon.png`);
+        downloadButton.setAttribute("download", `july-25-${activeMissionId}-twibbon.${outputExtension}`);
 
         canvas.toBlob((blob) => {
           if (currentRenderId !== downloadRenderId) {
@@ -1330,7 +1479,7 @@
           downloadButton.classList.remove("disabled");
           downloadButton.setAttribute("aria-disabled", "false");
           studioHint.textContent = `${mission.title} frame is ready. Tap Download frame to save it.`;
-        }, "image/png");
+        }, outputType, outputQuality);
       }
 
       downloadButton.addEventListener("click", (event) => {
@@ -1344,9 +1493,7 @@
       });
 
       window.addEventListener("pagehide", () => {
-        if (photoObjectUrl) {
-          URL.revokeObjectURL(photoObjectUrl);
-        }
+        releaseCurrentPhoto();
 
         if (downloadObjectUrl) {
           URL.revokeObjectURL(downloadObjectUrl);
